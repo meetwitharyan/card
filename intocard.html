@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Intro Card Flip</title>
+
+    <style>
+        :root {
+            --primary-pink: #d63384;
+            --dark-bg: #1a1a1a;
+            --gold: #c5a059;
+            --primary-purple:var(--primary-purple)
+        }
+
+        body {
+
+            background-color: #2b0015;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            perspective: 1000px;
+        }
+
+        /* Flip container */
+        .card-container {
+            width: 320px;
+            height: 500px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-container:hover {
+            transform: rotateY(180deg) scale(1.05);
+        }
+
+        /* Shared face */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            
+        }
+
+        /* FRONT */
+        .card-front {
+            background: #ffffff;
+            color: #000;
+            justify-content: center;
+            align-items: center;
+            font-size: 64px;
+             width: 100%;
+            height: 98%;
+            background: url("img01.jpg") no-repeat;
+            background-size: 100%;
+        }
+
+        .Ace-image {
+            width: 100%;
+            height: 45%;
+            background: url("profile.png") no-repeat;
+            background-size: 100%;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+
+        .ace-symbol {
+            position: absolute;
+            font-size: 28px;
+            top: 15px;
+            left: 15px;
+        }
+
+        /* BACK */
+        .card-back {
+            background: linear-gradient(135deg, #4b0026 0%, #1a1a1a 100%);
+            color: white;
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 45%;
+            background: url("profile.png") no-repeat;
+            background-size: 100%;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        .content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h2 {
+            margin: 5px 0;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        .profession {
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .office-info {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .skill-text{
+            font-size: 1.15rem;
+            opacity: 2rem;
+        }
+
+        .skills-container {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .skill-btn {
+        padding: -1px 45px;
+        border-radius: 30px;
+        border: 2px solid #00eaff;
+        background: transparent;
+        color: #00eaff;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(0, 234, 255, 0.4);
+    }
+
+    .skill-btn:hover {
+        background: #00eaff;
+        color: #000;
+        box-shadow: 0 0 25px rgba(0, 234, 255, 0.8);
+        transform: scale(1.1);
+    }
+    
+
+    .contact {
+            color: #6497b1;;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .journey-year {
+            font-size: 1rem;
+            color: var(--gold);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 8px;
+        }
+
+        .card-back::after {
+            content: "";
+            position: absolute;
+            inset: -50%;
+            background: linear-gradient(45deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            from {
+                transform: translateX(-100%) rotate(45deg);
+            }
+
+            to {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container">
+
+        <!-- FRONT -->
+        <div class="card-face card-front">
+            <div class="Ace-img"></div>
+            ♠
+        </div>
+
+        <!-- BACK -->
+        <div class="card-face card-back">
+
+            <div class="profile-img"></div>
+
+            <div class="content">
+                <div>
+                    <h2>Aryan Pratap Singh</h2>
+                    <div class="profession">Bachelor of Technology</div>
+                    <div class="profession">(Computer Science & Technology)</div>
+
+                </div>
+
+
+
+                <div class="skill-text">
+                    <strong>Skills</strong>
+                    <br>
+                    <div class="skills-container">
+                        <button class="skill-btn">#C</button>
+                        <button class="skill-btn">C++</button>
+                        <button class="skill-btn">OOP</button>
+                        <button class="skill-btn">HTML</button>
+                        <button class="skill-btn">CSS</button>
+                        <button class="skill-btn">JavaScript</button>
+                        <button class="skill-btn">Github</button>
+
+                    </div>
+                </div>
+
+
+
+                <div class="office-info">
+                    <strong>Contact</strong><br>
+                    <div class="contact">meetwitharyan@gmail.com</div>
+                    <div class="contact">LinkedIn:meetwitharyan</div>
+
+                </div>
+
+                <div class="journey-year">
+                    Began from 2K24
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
